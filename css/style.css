@@ -1,0 +1,397 @@
+:root {
+	--bg-color: #9ed2ec;
+
+	--color-white: #fff;
+
+	--color-orange: #f7880f;
+
+	--color-red: #e63c33;
+
+	--color-brown: #84382a;
+
+	--color-dark-blue: #0e1f2b;
+}
+
+/* Reset */
+* {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	vertical-align: baseline;
+	-webkit-font-smoothing: antialiased;
+	box-sizing: border-box;
+}
+
+*::before,
+*::after {
+	box-sizing: inherit;
+}
+
+html {
+	font-size: 62.5%;
+	/*  
+    10px / 16px * 100 = 62.5%
+	 1 rem = 10px
+	 default 16px = 1 rem = 100% 
+     */
+}
+/* End of Reset */
+
+/* Body */
+body {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 5rem;
+
+	height: 100dvh;
+
+	font-family: "Archivo Black", sans-serif;
+	font-weight: 400;
+	font-style: normal;
+
+	background-color: var(--bg-color);
+
+	overflow: hidden;
+}
+/* End of Body */
+
+/* Heading Primary   */
+.heading__primary {
+	width: 100%;
+
+	color: var(--bg-color);
+
+	font-size: clamp(5rem, 7vw, 10rem);
+
+	text-align: center;
+	text-shadow:
+		0.1rem 0.1rem 0.2rem var(--color-white),
+		0.2rem 0.2rem 0.3rem var(--color-white),
+		0.3rem 0.3rem 0 var(--color-white),
+		0.4rem 0.4rem 0 var(--color-white),
+		-0.1rem -0.1rem 0 var(--color-white);
+}
+/* End of Heading Primary */
+
+/* Container */
+.container {
+	position: relative;
+
+	width: 100%;
+	max-width: 40rem;
+
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.container::before {
+	content: "";
+	position: absolute;
+	bottom: 6rem;
+	transform: scaleX(0);
+	transform-origin: left;
+
+	width: 100%;
+	height: 0.2rem;
+
+	background-color: var(--color-white);
+
+	animation: scaleX 0.5s linear forwards;
+	animation-delay: 4.75s;
+}
+/* End of Container */
+
+/* Snowman */
+.snowman {
+	position: relative;
+
+	width: 20rem;
+	height: 40rem;
+}
+
+/* Hat */
+.snowman__hat {
+	position: absolute;
+	top: 7rem;
+	left: 5.7rem;
+	transform: rotate(20deg) translateY(-5rem);
+	z-index: 10;
+
+	width: 10.8rem;
+	height: 1rem;
+
+	background-color: var(--color-dark-blue);
+
+	opacity: 0;
+
+	animation:
+		fade-in 0.5s 2s linear forwards,
+		hat-translateY 0.5s 2.5s linear forwards;
+}
+
+@keyframes fade-in {
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes hat-translateY {
+	to {
+		transform: rotate(20deg) translateY(0);
+	}
+}
+.snowman__hat-body {
+	position: absolute;
+	top: -4rem;
+	left: 1.4rem;
+
+	width: 8rem;
+	height: 5rem;
+
+	background-color: var(--color-dark-blue);
+
+	clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+}
+/* End of Hat */
+
+/* Head */
+.snowman__head {
+	position: relative;
+	top: 6rem;
+	left: 5rem;
+	transform: scale(0);
+	transform-origin: bottom;
+
+	width: 10rem;
+	height: 10rem;
+
+	background-color: var(--color-white);
+
+	border-radius: 50%;
+
+	animation-delay: 1s;
+
+	animation: body-head-scale 0.5s linear forwards;
+	animation-delay: 1.5s;
+}
+
+@keyframes body-head-scale {
+	to {
+		transform: scale(1);
+	}
+}
+/* End of Head */
+
+/* Eyes */
+.snowman__head-eye {
+	position: absolute;
+	top: 4rem;
+	left: 3rem;
+	left: 30%;
+	transform: translateX(-50%);
+
+	width: 1.5rem;
+	height: 1.5rem;
+
+	background-color: var(--color-dark-blue);
+	border-radius: 50%;
+
+	opacity: 0;
+
+	animation: fade-in 0.35s 3s linear forwards;
+}
+
+.snowman__head-eye + .snowman__head-eye {
+	left: calc(100% - 30%);
+	transform: scale(-1 1);
+
+	animation-delay: 3.25s;
+}
+/* End of Eyes */
+
+/* Nose */
+.snowman__nose {
+	position: absolute;
+	top: 12rem;
+	left: 8.8rem;
+
+	width: 2.5rem;
+	height: 2.5rem;
+
+	background-color: var(--color-orange);
+
+	clip-path: polygon(50% 100%, 30% 0, 70% 0);
+
+	opacity: 0;
+
+	animation: fade-in 0.35s 3.5s linear forwards;
+}
+/* End of Nose */
+
+/* Scarf */
+.snowman__scarf {
+	position: absolute;
+	top: 14.8rem;
+	left: 4.9rem;
+	transform: scaleX(0);
+	transform-origin: left;
+	z-index: 5;
+
+	width: 10rem;
+	height: 3rem;
+
+	background-color: var(--color-red);
+
+	border-radius: 0.8rem;
+
+	animation: scaleX 0.5s linear forwards;
+	animation-delay: 1s;
+}
+
+@keyframes scaleX {
+	to {
+		transform: scaleX(1);
+	}
+}
+/* End of Scarf */
+
+/* Hands */
+.snowman__hand-left,
+.snowman__hand-right {
+	position: absolute;
+	top: 50%;
+
+	width: 10rem;
+	height: 0.5rem;
+
+	background-color: var(--color-brown);
+
+	opacity: 0;
+}
+
+.snowman__hand-left::before,
+.snowman__hand-right::before {
+	content: "";
+
+	position: absolute;
+	top: -2.3rem;
+
+	width: 0.5rem;
+	height: 3rem;
+
+	background-color: var(--color-brown);
+}
+
+.snowman__hand-left {
+	left: -19%;
+	transform: translate(-60%, -50%) rotate(30deg);
+
+	animation: hand-left-translate-x 0.35s 4.25s linear forwards;
+}
+
+@keyframes hand-left-translate-x {
+	to {
+		opacity: 1;
+		transform: translate(-19%, -50%) rotate(30deg);
+	}
+}
+
+.snowman__hand-left::before {
+	left: 1.2rem;
+	transform: rotate(-45deg);
+}
+
+.snowman__hand-right {
+	right: -55%;
+	transform: translate(-19%, -50%) rotate(-30deg);
+
+	animation: hand-right-translate-x 0.35s 4.5s linear forwards;
+}
+
+@keyframes hand-right-translate-x {
+	to {
+		opacity: 1;
+		transform: translate(-55%, -50%) rotate(-30deg);
+	}
+}
+
+.snowman__hand-right::before {
+	right: 1.2rem;
+	transform: rotate(45deg);
+}
+/* End of Hands */
+
+/* Body */
+.snowman__body {
+	position: absolute;
+	bottom: 6.5rem;
+	left: 1rem;
+	transform: scale(0);
+	transform-origin: bottom;
+	z-index: -1;
+
+	width: 18rem;
+	height: 18rem;
+
+	border-radius: 50%;
+
+	background-color: var(--color-white);
+
+	animation: body-head-scale 0.5s linear forwards;
+	animation-delay: 0.5s;
+}
+
+@keyframes body-head-scale {
+	to {
+		transform: scale(1);
+	}
+}
+/* End of Body */
+
+/* Body Buttons Container */
+.snowman__body-buttons {
+	position: absolute;
+	top: 6rem;
+	left: 46%;
+}
+/* End of Body Buttons Container */
+
+/* Body Buttons */
+.snowman__body-buttons-01,
+.snowman__body-buttons-02,
+.snowman__body-buttons-03 {
+	position: absolute;
+	left: 0;
+	z-index: 4;
+
+	width: 1.5rem;
+	height: 1.5rem;
+
+	background-color: var(--color-dark-blue);
+
+	border-radius: 50%;
+
+	opacity: 0;
+
+	animation: fade-in 0.35s linear forwards;
+}
+
+.snowman__body-buttons-01 {
+	top: 0;
+	animation-delay: 3.75s;
+}
+
+.snowman__body-buttons-02 {
+	top: 4rem;
+	animation-delay: 4s;
+}
+
+.snowman__body-buttons-03 {
+	top: 8rem;
+	animation-delay: 4.25s;
+}
+/* End of Body Buttons */
+/* End of Snowman */
